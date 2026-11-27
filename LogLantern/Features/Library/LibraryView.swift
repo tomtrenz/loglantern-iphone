@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftData
 import SwiftUI
 
@@ -26,6 +27,8 @@ struct LibraryView: View {
                     }
                     .onDelete { offsets in
                         offsets.map { saved[$0] }.forEach(modelContext.delete)
+                        try? modelContext.save()
+                        LogLanternShortcuts.updateAppShortcutParameters()
                     }
                 }
 

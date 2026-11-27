@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftData
 import SwiftUI
 
@@ -10,8 +11,19 @@ struct LogLanternApp: App {
             RootView()
                 .environment(session)
         }
-        .modelContainer(for: [SavedQuery.self, QueryHistoryEntry.self])
+        .modelContainer(AppModelContainer.shared)
     }
+}
+
+/// One SwiftData container for the whole process, shared by the UI and by App Intents (Siri, Shortcuts).
+enum AppModelContainer {
+    static let shared: ModelContainer = {
+        do {
+            return try ModelContainer(for: SavedQuery.self, QueryHistoryEntry.self)
+        } catch {
+            fatalError("Cannot open the SwiftData store: \(error)")
+        }
+    }()
 }
 
 struct RootView: View {
@@ -39,9 +51,13 @@ struct RootView: View {
         }
         .animation(.default, value: session.connection)
         .task {
-            guard !didInsertStarterQueries else { return }
-            StarterQueries.insert(into: modelContext)
-            didInsertStarterQueries = true
+            if !didInsertStarterQueries {
+                StarterQueries.insert(into: modelContext)
+                try? modelContext.save()
+                didInsertStarterQueries = true
+            }
+            // Lets Siri and Shortcuts know the current saved query names.
+            LogLanternShortcuts.updateAppShortcutParameters()
         }
     }
 }

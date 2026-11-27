@@ -289,10 +289,12 @@ Soubor: [LogLanternTests/SplunkParsingTests.swift](../LogLanternTests/SplunkPars
 - **Swift Testing** = nový testovací framework (`@Test`, `#expect`, `#require`, `@Suite`), nástupce XCTestu.
   - `#expect(a == b)` při selhání ukáže obě hodnoty,
   - parametrizované testy: jeden test, víc vstupů (`arguments:`).
-- 12 testů, 3 skupiny:
+- 14 testů, 5 skupin:
   - **Request helpery**: doplnění `search`, parsování adresy serveru, escapování formuláře, čtení expirace z JWT.
   - **Dekódování JSONu**: token, stav jobu, výsledky s multivalue a skrytými poli, chybové zprávy.
   - **Grafy**: `stats` → seřazené výseče, >8 výsečí → „Ostatní“, `timechart` → řady s časem, surové události → nelze vykreslit.
+  - **Shrnutí pro Siri**: zmíní jen top 3 hodnoty.
+  - **Siri entity**: ID uloženého dotazu je pokaždé stejné (SwiftData v paměti, `isStoredInMemoryOnly`).
 - Netestované automaticky: UI a skutečná komunikace se Splunkem (ověřuje se ručně v simulátoru).
 
 ```bash
@@ -315,9 +317,9 @@ xcodebuild -project LogLantern.xcodeproj -scheme LogLantern -destination 'platfo
 | Nastavení | DataStore | UserDefaults |
 | Graf | ruční Canvas koláč | Swift Charts donut + čárový |
 | Navigace | Navigation Compose + bottom bar | `TabView` + `NavigationStack` |
-| Testy | JUnit (jen šablona) | Swift Testing, 12 testů |
+| Testy | JUnit (jen šablona) | Swift Testing, 14 testů |
 | SSL | bypass v debug buildu | jen platné certifikáty |
-| Navíc | – | přihlášení tokenem, časový rozsah, zrušení jobu, uložené dotazy, historie, detail události, CZ/EN |
+| Navíc | – | přihlášení tokenem, časový rozsah, zrušení jobu, uložené dotazy, historie, detail události, CZ/EN, Siri/Zkratky |
 
 ---
 
@@ -341,14 +343,48 @@ xcodebuild -project LogLantern.xcodeproj -scheme LogLantern -destination 'platfo
   `Table` se na iPhonu zúží na jeden sloupec; vlastní mřížka scrolluje oběma směry a drží hlavičku.
 - **Jak to funguje bez internetu / se špatným serverem?**
   `URLSession` vyhodí chybu, ta se ukáže uživateli (`localizedDescription`); aplikace nespadne.
+- **Jak Siri ví, které dotazy existují?**
+  `SavedQueryEntityQuery` je čte ze SwiftData a `updateAppShortcutParameters()` jí po každé změně řekne nové názvy.
+- **Proč sdílený `ModelContainer`?**
+  Intent běží ve stejném procesu jako UI; jeden kontejner = stejná data a historie se v Knihovně hned ukáže.
 
 ---
 
-## 16. Co by šlo dál
+## 16. Siri a Zkratky – App Intents
+
+Soubory: [Features/Siri/](../LogLantern/Features/Siri/), [Features/Results/ResultSummary.swift](../LogLantern/Features/Results/ResultSummary.swift)
+
+- **App Intents** = framework, kterým aplikace nabízí akce systému: Siri, Zkratky, Spotlight, akční tlačítko.
+- **Co umíme**: „*Run Errors by component in LogLantern*“ → Siri spustí uložený dotaz, řekne výsledek a ukáže kartičku s top 5 hodnotami.
+  - Příklad odpovědi: „Interní události podle sourcetype: 31 výsledků. Nejvíc: splunkd 325 172, splunkd_access 15 724 a …“
+
+### Tři části
+1. **`SavedQueryEntity`** (`AppEntity`) – uložený dotaz tak, jak ho vidí Siri: id, název, SPL, časový rozsah.
+   - id = SwiftData `persistentModelID` zakódovaný jako text (JSON se **seřazenými klíči**, jinak by se id pokaždé lišilo – na to přišel test).
+   - **`SavedQueryEntityQuery`** (`EntityStringQuery`) – Siri se jím ptá: „jaké dotazy existují“ (`suggestedEntities`), „najdi podle id“ a „najdi podle vysloveného názvu“ (`entities(matching:)`).
+2. **`RunSavedQueryIntent`** (`AppIntent`) – samotná akce:
+   - parametr `query`; když chybí, Siri se zeptá „Který uložený dotaz?“,
+   - `perform()` vezme token z Keychainu (`SessionStore.storedClient()`), spustí hledání (timeout 25 s – Siri nečeká věčně),
+   - zapíše záznam do historie (sdílený `AppModelContainer`),
+   - vrátí **dialog** (co Siri řekne, `ResultSummary.spoken`) a **snippet** (SwiftUI kartička).
+   - Nepřihlášený uživatel / vypršený token → srozumitelná chyba „Nejdřív otevřete LogLantern a přihlaste se“.
+3. **`LogLanternShortcuts`** (`AppShortcutsProvider`) – fráze, které fungují **bez nastavování** hned po instalaci:
+   - „Run \<dotaz\> in LogLantern“, „Check \<dotaz\> in LogLantern“, „Ask LogLantern about \<dotaz\>“, „Run a saved query in LogLantern“,
+   - každá fráze musí obsahovat název aplikace,
+   - české verze v `AppShortcuts.xcstrings` (Zkratky, Spotlight; zda Siri rozumí česky, záleží na verzi iOS a jazyku Siri).
+   - `updateAppShortcutParameters()` se volá při startu a po uložení / smazání dotazu → Siri zná aktuální názvy.
+
+### Concurrency detail
+- Entity a query jsou `nonisolated struct` (systém je volá mimo hlavní vlákno), metody pracující se SwiftData jsou `@MainActor`.
+- Intent je izolovaný na `MainActor` (má měnitelný `@Parameter`), `perform()` je `@MainActor` – stejné jako v Apple ukázkách.
+
+---
+
+## 17. Co by šlo dál
 
 - Smazání tokenu na serveru při odhlášení (`DELETE services/authorization/tokens`).
 - Self-signed certifikáty s potvrzením otisku (TOFU pinning).
 - Face ID zámek, více Splunk serverů.
-- Widget a Siri/Shortcuts (App Intents) pro uložené dotazy.
+- Widget s výsledkem uloženého dotazu (WidgetKit nad stejným intentem).
 - Stránkování výsledků místo limitu 1000.
 - UI testy a integrační test proti testovacímu Splunku.

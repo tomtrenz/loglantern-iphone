@@ -14,6 +14,7 @@ Návrh a rozhodnutí: [docs/PODKLADY.md](docs/PODKLADY.md) · Jak to funguje: [d
 - Výsledky jako tabulka (detail události, sdílení) nebo graf:
   `stats … by …` → donut, `timechart …` → čárový graf
 - Knihovna: uložené dotazy a historie hledání (SwiftData)
+- Siri a Zkratky (App Intents): „Run *uložený dotaz* in LogLantern“ – spustí dotaz a řekne výsledek
 - Čeština a angličtina (String Catalog)
 
 ## Tech stack

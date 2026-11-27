@@ -1,0 +1,46 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Ask ${applicationName} about ${query}": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeptej se ${applicationName} na ${query}"
+          }
+        }
+      }
+    },
+    "Check ${query} in ${applicationName}": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontroluj ${query} v ${applicationName}"
+          }
+        }
+      }
+    },
+    "Run ${query} in ${applicationName}": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spusť ${query} v ${applicationName}"
+          }
+        }
+      }
+    },
+    "Run a saved query in ${applicationName}": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spusť uložený dotaz v ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

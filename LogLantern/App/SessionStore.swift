@@ -29,6 +29,20 @@ final class SessionStore {
         restore()
     }
 
+    /// A client built from the stored token, for code that runs without the UI (App Intents).
+    /// Returns nil when nobody is signed in or the token has expired.
+    static func storedClient(defaults: UserDefaults = .standard) -> SplunkClient? {
+        guard let token = Keychain.get(Key.token),
+              let server = defaults.string(forKey: Key.server),
+              let url = URL(string: server)
+        else { return nil }
+        if let expiry = defaults.object(forKey: Key.tokenExpiry) as? Double,
+           Date(timeIntervalSince1970: expiry) < .now {
+            return nil
+        }
+        return SplunkClient(baseURL: url, token: token)
+    }
+
     var lastServer: String { defaults.string(forKey: Key.server) ?? "" }
     var lastUsername: String { defaults.string(forKey: Key.username) ?? "" }
 

@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import Testing
 @testable import LogLantern
 
@@ -112,5 +113,41 @@ struct ChartDataTests {
     @Test func rawEventsAreNotChartable() {
         let r = result(fields: ["_time", "_raw", "host"], rows: [["_time": "x", "_raw": "y", "host": "z"]])
         #expect(!ChartData.isChartable(r))
+    }
+}
+
+@Suite("Siri summary")
+struct ResultSummaryTests {
+    @Test func mentionsOnlyTopValues() throws {
+        let json = try JSONSerialization.data(withJSONObject: [
+            "fields": [["name": "host"], ["name": "count"]],
+            "results": [
+                ["host": "alpha", "count": "40"], ["host": "beta", "count": "30"],
+                ["host": "gamma", "count": "20"], ["host": "delta", "count": "10"],
+            ],
+        ])
+        let result = SearchResult(response: try JSONDecoder().decode(SplunkResultsResponse.self, from: json))
+        let text = ResultSummary.spoken(name: "Hosts", result: result)
+        #expect(text.hasPrefix("Hosts: 4 "))
+        #expect(text.contains("alpha") && text.contains("beta") && text.contains("gamma"))
+        #expect(!text.contains("delta"))
+    }
+}
+
+@Suite("Siri entities")
+struct SavedQueryEntityTests {
+    @Test func entityIdIsStable() throws {
+        let container = try ModelContainer(
+            for: SavedQuery.self, QueryHistoryEntry.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = ModelContext(container)
+        let query = SavedQuery(name: "Errors", spl: "index=_internal log_level=ERROR", timeRange: .lastHour)
+        context.insert(query)
+        try context.save()
+
+        let first = SavedQueryEntity(query)
+        let second = SavedQueryEntity(query)
+        #expect(first.id == second.id)
+        #expect(first.timeRange == .lastHour)
     }
 }

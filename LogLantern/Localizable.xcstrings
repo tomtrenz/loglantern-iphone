@@ -1,6 +1,9 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@": {
+      "shouldTranslate": false
+    },
     "%@ · %@": {
       "localizations": {
         "cs": {
@@ -17,6 +20,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ · výsledků: %2$lld"
+          }
+        }
+      }
+    },
+    "%@: %lld results.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@: %2$lld result."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@: %2$lld results."
+                }
+              }
+            }
+          }
+        },
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@: %2$lld výsledek."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@: %2$lld výsledky."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@: %2$lld výsledku."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@: %2$lld výsledků."
+                }
+              }
+            }
           }
         }
       }
@@ -343,6 +398,16 @@
         }
       }
     },
+    "Open LogLantern and sign in to Splunk first.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejdřív otevřete LogLantern a přihlaste se ke Splunku."
+          }
+        }
+      }
+    },
     "Other": {
       "localizations": {
         "cs": {
@@ -373,12 +438,42 @@
         }
       }
     },
+    "Query": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dotaz"
+          }
+        }
+      }
+    },
+    "Run saved query": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustit uložený dotaz"
+          }
+        }
+      }
+    },
     "Run search": {
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "Spustit hledání"
+          }
+        }
+      }
+    },
+    "Runs a saved Splunk query and tells you the result.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustí uložený dotaz ve Splunku a řekne vám výsledek."
           }
         }
       }
@@ -429,6 +524,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uložené dotazy"
+          }
+        }
+      }
+    },
+    "Saved query": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložený dotaz"
           }
         }
       }
@@ -693,6 +798,16 @@
         }
       }
     },
+    "Top: %@.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejvíc: %@."
+          }
+        }
+      }
+    },
     "Total": {
       "localizations": {
         "cs": {
@@ -759,6 +874,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zobrazení"
+          }
+        }
+      }
+    },
+    "Which saved query?": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Který uložený dotaz?"
           }
         }
       }

@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftData
 import SwiftUI
 
@@ -97,6 +98,8 @@ struct SearchView: View {
                     let name = saveName.trimmingCharacters(in: .whitespaces)
                     modelContext.insert(SavedQuery(
                         name: name.isEmpty ? model.spl : name, spl: model.spl, timeRange: model.timeRange))
+                    try? modelContext.save()
+                    LogLanternShortcuts.updateAppShortcutParameters()
                 }
                 Button("Cancel", role: .cancel) {}
             }
