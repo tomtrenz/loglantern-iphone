@@ -21,11 +21,21 @@ struct RootView: View {
 
     var body: some View {
         Group {
+            #if DEBUG
+            if DemoData.isEnabled {
+                DemoRootView()
+            } else if let client = session.client {
+                MainTabView(client: client)
+            } else {
+                LoginView()
+            }
+            #else
             if let client = session.client {
                 MainTabView(client: client)
             } else {
                 LoginView()
             }
+            #endif
         }
         .animation(.default, value: session.connection)
         .task {

@@ -46,6 +46,7 @@ private struct DonutChart: View {
                     .foregroundStyle(by: .value("Label", slice.label))
                     .opacity(selected == nil || selected == slice ? 1 : 0.35)
                 }
+                .chartForegroundStyleScale(domain: slices.map(\.label), range: Theme.chartPalette)
                 .chartAngleSelection(value: $selectedAngle)
                 .chartLegend(.hidden)
                 .chartBackground { proxy in
@@ -78,17 +79,24 @@ private struct DonutChart: View {
             }
 
             Section {
-                ForEach(slices) { slice in
+                ForEach(Array(slices.enumerated()), id: \.element.id) { index, slice in
                     LabeledContent {
                         Text("\(slice.value, format: .number) · \(slice.value / total, format: .percent.precision(.fractionLength(1)))")
                             .monospacedDigit()
                     } label: {
-                        Text(slice.label)
-                            .lineLimit(2)
+                        Label {
+                            Text(slice.label)
+                                .lineLimit(2)
+                        } icon: {
+                            Circle()
+                                .fill(Theme.chartPalette[index % Theme.chartPalette.count])
+                                .frame(width: 12, height: 12)
+                        }
                     }
                 }
             }
         }
+        .appBackground()
     }
 }
 
@@ -106,10 +114,12 @@ private struct TimeSeriesChart: View {
                     .foregroundStyle(by: .value("Series", point.series))
                     .interpolationMethod(.monotone)
                 }
+                .chartForegroundStyleScale(range: Theme.chartPalette)
                 .chartLegend(position: .bottom, alignment: .leading)
                 .frame(height: 300)
                 .padding(.vertical)
             }
         }
+        .appBackground()
     }
 }

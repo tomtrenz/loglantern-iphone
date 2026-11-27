@@ -278,7 +278,7 @@ Soubor: [Localizable.xcstrings](../LogLantern/Localizable.xcstrings)
   - iOS 26+, Swift 6, `MainActor` jako výchozí izolace, „approachable concurrency“,
   - bundle ID `cz.splnsito.mrthom.loglantern` (stejné jako Android),
   - `Info.plist` se generuje z build settings (žádný ručně psaný soubor),
-  - ikona převzatá z Android verze, akcentní barva oranžová (lucerna).
+  - ikona převzatá z Android verze, barvy: zelená paleta ve stylu klasického Splunku (`App/Theme.swift` + barvy v `Assets.xcassets`, každá má světlou i tmavou variantu; ve světlém režimu tmavě zelená kvůli kontrastu, v tmavém limetková).
 
 ---
 

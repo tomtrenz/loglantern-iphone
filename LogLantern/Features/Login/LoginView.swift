@@ -38,8 +38,12 @@ struct LoginView: View {
 
                 if let notice = session.notice {
                     Section {
-                        Label(notice, systemImage: "clock.badge.exclamationmark")
-                            .foregroundStyle(.orange)
+                        Label {
+                            Text(notice)
+                        } icon: {
+                            Image(systemName: "clock.badge.exclamationmark")
+                                .foregroundStyle(.tint)
+                        }
                     }
                 }
 
@@ -111,6 +115,7 @@ struct LoginView: View {
                     .disabled(!canSubmit)
                 }
             }
+            .appBackground()
             .navigationTitle("LogLantern")
             .onAppear {
                 if server.isEmpty { server = session.lastServer }

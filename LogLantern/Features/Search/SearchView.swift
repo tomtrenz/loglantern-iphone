@@ -77,6 +77,7 @@ struct SearchView: View {
                     }
                 }
             }
+            .appBackground()
             .navigationTitle("Search")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {

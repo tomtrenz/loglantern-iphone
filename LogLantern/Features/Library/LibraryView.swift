@@ -49,6 +49,7 @@ struct LibraryView: View {
                     }
                 }
             }
+            .appBackground()
             .navigationTitle("Library")
             .toolbar {
                 EditButton()

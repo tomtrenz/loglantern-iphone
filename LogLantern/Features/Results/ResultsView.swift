@@ -24,10 +24,15 @@ struct ResultsView: View {
             .padding(.vertical, 8)
 
             ForEach(result.messages.filter { $0.type == "WARN" || $0.type == "ERROR" }, id: \.self) { message in
-                Label(message.text ?? "", systemImage: "exclamationmark.triangle")
-                    .font(.caption)
-                    .foregroundStyle(.orange)
-                    .padding(.horizontal)
+                Label {
+                    Text(message.text ?? "")
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.tint)
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal)
             }
 
             switch mode {
@@ -37,6 +42,7 @@ struct ResultsView: View {
                 ResultsChartView(result: result)
             }
         }
+        .background(Color.appBackground)
         .navigationTitle(Text("\(result.rows.count) results"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $selectedRow) { row in
@@ -68,7 +74,7 @@ struct ResultsTableView: View {
                                         .padding(6)
                                 }
                             }
-                            .background(row.id.isMultiple(of: 2) ? Color.clear : Color.secondary.opacity(0.08))
+                            .background(row.id.isMultiple(of: 2) ? Color(.systemBackground) : Color.tableStripe)
                             .contentShape(.rect)
                             .onTapGesture { onSelect(row) }
                         }
@@ -82,7 +88,7 @@ struct ResultsTableView: View {
                                     .padding(6)
                             }
                         }
-                        .background(.bar)
+                        .background(Color.tableHeader)
                     }
                 }
             }
@@ -121,6 +127,7 @@ struct EventDetailView: View {
                         .textSelection(.enabled)
                 }
             }
+            .appBackground()
             .navigationTitle("Event")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

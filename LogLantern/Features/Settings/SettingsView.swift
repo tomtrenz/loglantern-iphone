@@ -51,6 +51,7 @@ struct SettingsView: View {
                     Text("Signing out deletes the token from this device.")
                 }
             }
+            .appBackground()
             .navigationTitle("Settings")
             .confirmationDialog("Sign out?", isPresented: $confirmSignOut, titleVisibility: .visible) {
                 Button("Sign out", role: .destructive) { session.signOut() }
