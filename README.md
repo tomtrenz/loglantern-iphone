@@ -4,7 +4,7 @@ Nativní iOS klient pro **Splunk**: přihlášení přes Splunk Management REST 
 a zobrazení výsledků jako tabulka nebo graf.
 
 iOS port Android aplikace [loglantern-android](https://github.com/tomtrenz/loglantern-android).
-Návrh a rozhodnutí: [docs/PODKLADY.md](docs/PODKLADY.md).
+Návrh a rozhodnutí: [docs/PODKLADY.md](docs/PODKLADY.md) · Jak to funguje: [docs/JAK_TO_FUNGUJE.md](docs/JAK_TO_FUNGUJE.md).
 
 ## Funkce
 
