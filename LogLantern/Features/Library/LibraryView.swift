@@ -64,18 +64,21 @@ private struct QueryRow: View {
     let detail: Text
 
     var body: some View {
+        // Rows are buttons, so .secondary would derive from the green tint and become unreadable.
+        // Concrete colors keep the small text high-contrast in both light and dark mode.
         VStack(alignment: .leading, spacing: 4) {
             if let title {
-                Text(title).font(.headline)
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(.tint)
             }
             Text(spl)
-                .font(.caption.monospaced())
-                .foregroundStyle(title == nil ? .primary : .secondary)
+                .font(.footnote.monospaced())
+                .foregroundStyle(Color.primary)
                 .lineLimit(2)
             detail
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+                .font(.caption)
+                .foregroundStyle(Color.secondaryText)
         }
-        .foregroundStyle(.primary)
     }
 }
